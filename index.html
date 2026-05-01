@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>صفحة التقييم</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f5f5dc;
+}
+
+/* CONTENT */
+.container {
+    padding: 30px;
+}
+
+/* FORM */
+.form-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ccc;
+    max-width: 500px;
+    margin: auto;
+}
+
+.form-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c7be5;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(to right, #4facfe, #43e97b);
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div id="header"></div>
+
+<!-- CONTENT -->
+<div class="container">
+    <div class="form-box">
+        <h2>إدخال البيانات</h2>
+
+        <input type="text" placeholder="الاسم" id="name">
+        <input type="number" placeholder="القيمة الرقمية" id="number">
+        <textarea placeholder="ملاحظات" id="notes"></textarea>
+
+        <button onclick="submitData()">حفظ البيانات</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div id="footer"></div>
+
+<script>
+// تحميل الهيدر
+fetch("header.html")
+.then(res => res.text())
+.then(data => {
+    document.getElementById("header").innerHTML = data;
+});
+
+// تحميل الفوتر
+fetch("footer.html")
+.then(res => res.text())
+.then(data => {
+    document.getElementById("footer").innerHTML = data;
+});
+
+// حفظ البيانات (مع تحقق بسيط)
+function submitData() {
+    const name = document.getElementById("name").value.trim();
+    const number = document.getElementById("number").value.trim();
+    const notes = document.getElementById("notes").value.trim();
+
+    if (!name || !number) {
+        alert("يرجى تعبئة الحقول المطلوبة");
+        return;
+    }
+
+    if (isNaN(number)) {
+        alert("القيمة الرقمية غير صحيحة");
+        return;
+    }
+
+    console.log({ name, number, notes });
+
+    alert("تم حفظ البيانات بنجاح");
+}
+</script>
+
+</body>
+</html>
